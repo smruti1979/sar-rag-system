@@ -1,0 +1,34 @@
+# .github/workflows/rag-free-ci.yml
+name: Production RAG CI Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-system:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install System Libraries
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Quality Gate Tests
+        env:
+          QDRANT_FREE_URL: ${{ secrets.QDRANT_FREE_URL }}
+          QDRANT_FREE_API_KEY: ${{ secrets.QDRANT_FREE_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python ci_eval_runner.py

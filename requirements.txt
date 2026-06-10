@@ -1,0 +1,10 @@
+streamlit
+qdrant-client
+sentence-transformers
+tokenizers
+openai
+opentelemetry-sdk
+openinference-instrumentation-openai
+pypdf
+python-dotenv
+groq

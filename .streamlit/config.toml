@@ -1,0 +1,3 @@
+[server]
+# Completely disables the module path inspector framework on server boot
+fileWatcherType = "none"
